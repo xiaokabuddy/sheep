@@ -271,12 +271,18 @@ label{display:grid;gap:6px}
 #pasture .harvest{margin-top:2px}
 #pasture .pet.rest img:first-child{transition:opacity .36s}
 #pasture .pet.rest .leaving{position:absolute;bottom:0;height:100%;width:100%;object-position:center bottom}
+#coming{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;background:linear-gradient(#b5e4ef,#fff9e9)}
+#coming img{border-radius:28px;animation:coming .7s ease-in-out infinite alternate}
+#coming p{margin:0}
+@keyframes coming{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-14px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#coming img{animation:none}}
 </style>
 </head>
 <body>
 <img id="thumb" alt="" width="512" height="512" style="position:absolute;left:-9999px" aria-hidden="true">
 <script>if(onlineEdition)document.getElementById("thumb").src="./icon-512.png"</script>
-<main id="app"></main>
+<main id="app"><div id="coming"><img id="comingpic" alt="" width="120" height="120"><p>小羊正在跑过来…</p></div></main>
+<script>if(onlineEdition)document.getElementById("comingpic").src="./icon-192.png";else document.getElementById("comingpic").remove()</script>
 <dialog id="modal" aria-labelledby="mt"></dialog>
 <div id="toast" role="status"></div>
 <div id="storage" role="alert" hidden>浏览器没能保存进度。请保持页面打开，在家长页导出记录。</div>
